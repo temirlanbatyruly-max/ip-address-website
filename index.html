@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png">
+  <title>Frontend Mentor | IP Address Tracker</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: sans-serif;
+    }
+    main {
+      margin: 0;
+    }
+    .bg-img {
+      position: absolute;
+      z-index: -1;
+      width: 100%;
+      margin: 0;
+    }
+    .m {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 60px;
+      align-items: center;
+      justify-content: center;
+      color: white;
+    }
+    .input-container {
+      width: 35%;
+      border-radius: 10px;
+      background-color: white;
+      display: flex;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+    input {
+      outline: none;
+      border: none;
+      background-color: transparent;
+      padding: 10px;
+      width: 100%;
+    }
+    .icon-arrow {
+      background-color: black;
+      padding: 15px;
+      cursor: pointer;
+      transition: 0.2s ease;
+
+      &:hover {
+        transition: 0.2s ease;
+        opacity: 0.8;
+      }
+    }
+    .main-container {
+      background-color: white;
+      color: black;
+      padding: 20px;
+      display: flex;
+      justify-content: space-around;
+      width: 70%;
+      border-radius: 10px;
+      box-shadow: 0 10px 20px -10px black;
+    }
+    .first-hr, .second-hr, .third-hr {
+      border: 1px solid gray;
+      opacity: 0.2;
+    }
+    h2 {
+      margin: 0;
+      padding-top: 30px;
+    }
+    p {
+      text-transform: uppercase;
+      color: gray;
+      font-weight: 600;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <img src="images/pattern-bg-desktop.png" class="bg-img">
+    <div class="m">
+      <h2>IP Address Tracker</h2>
+      <div class="input-container">
+        <input type="text" placeholder="Search for any IP address or domain">
+        <img src="images/icon-arrow.svg" class="icon-arrow">
+      </div>
+      <div class="main-container">
+        <div class="ip-container">
+          <p>IP Address</p>
+        </div>
+        <div class="first-hr"></div>
+        <div class="location-container">
+          <p>Location</p>
+        </div>
+        <div class="second-hr"></div>
+        <div class="timezone-container">
+          <p>Timezone</p>
+        </div>
+        <div class="third-hr"></div>
+        <div class="isp-container">
+          <p>ISP</p>
+        </div>
+      </div>
+    </div>
+  </main>
+  <script>
+    const ipContainer = document.querySelector('.ip-container')
+    const locationContainer = document.querySelector('.location-container')
+    const timezoneContainer = document.querySelector('.timezone-container')
+    const ispContainer = document.querySelector('.isp-container')
+    const arrowBtn = document.querySelector('.icon-arrow')
+    const input = document.querySelector('input')
+    const url = 'https://geo.ipify.org/api/v2/country,city?apiKey=at_xUEu1hF3dWPF169OioreX4tnJd7S8&ipAddress='
+
+    async function getIP() {
+      const userIP = input.value.trim()
+      const data = await fetch(url + userIP)
+      const response = await data.json()
+      if (userIP.value == '') return
+      console.log(response)
+      ipContainer.innerHTML = `
+      <p>IP Address</p>
+      <h3>${response.ip}</h3>
+      `
+      locationContainer.innerHTML = `
+      <p>Location</p>
+      <h3>${response.location.region}, ${response.location.country}</h3>
+      `
+      timezoneContainer.innerHTML = `
+      <p>Timezone</p>
+      <h3>${response.location.timezone}</h3>
+      `
+      ispContainer.innerHTML = `
+      <p>ISP</p>
+      <h3>${response.isp}</h3>
+      `
+    }
+
+    arrowBtn.addEventListener('click', getIP)
+  </script>
+</body>
+</html>
